@@ -112,12 +112,11 @@ Ou, com o ambiente virtual do projeto:
 
 ## Créditos e licenças
 
-Registre abaixo a origem/licença de qualquer recurso externo usado. Antes da entrega, confirme que todos os assets possuem uso permitido.
-
-- **Fontes Pixeloid** (`assets/fontes/PixeloidSans*.otf`): verificar licença/origem original e registrar aqui.
-- **Sons** (`assets/sons/*.wav`, `*.mp3`): verificar autoria/licença (ex.: freesound/autor) e registrar aqui.
-- **Imagens/sprites** (`assets/imagens/*.png`, `*.bmp`): verificar autoria/licença e registrar aqui.
-- **Material de inspiração**: `ideia jogo.pdf` foi usado como referência de conteúdo/minigames durante desenvolvimento e **deve ser removido na entrega**, conforme orientação do grupo.
+- **Fontes Pixeloid** (`assets/fontes/PixeloidSans*.otf`): Copyright © 2020-2025 [GGBotNet] (https://ggbot.net/fonts/), with Reserved Font Name "Pixeloid".
+- **Sons** (`assets/sons/*.wav`, `*.mp3`):
+  - click.wav by StavSounds -- https://freesound.org/s/546080/ -- License: Creative Commons 0
+  - Tic Toc Click by Breviceps -- https://freesound.org/s/448081/ -- License: Creative Commons 0
+- **Imagens/sprites** (`assets/imagens/*.png`, `*.bmp`): Feitas pelos autores.
 
 ## Observações
 
