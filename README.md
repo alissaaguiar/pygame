@@ -1,74 +1,87 @@
-# Nome do Jogo
+# Corrida pela Presidência
 
-Projeto final da disciplina de Introdução a Algoritmos/Programação, desenvolvido com Python e Pygame.
+Jogo educativo desenvolvido em **Python + Pygame** para a disciplina de Introdução a Algoritmos/Programação. O projeto aborda **Inteligência Artificial no cotidiano e uso responsável**, com foco em campanhas políticas, desinformação, privacidade, vieses e tomada de decisão cidadã.
 
-Este repositório é um template para os grupos da disciplina. A proposta é começar com uma base funcional e evoluir o jogo ao longo do semestre.
+## Integrantes
 
-## Integrantes do grupo
-
-- Nome do integrante 1
-- Nome do integrante 2
-- Nome do integrante 3
-- Nome do integrante 4
-
-## Estrutura do projeto
-
-- `main.py`: ponto de entrada da aplicação.
-- `src/`: código-fonte principal do jogo (loop, regras, sprites e dados).
-- `assets/`: imagens, fontes e sons.
-- `data/`: arquivos persistentes (recorde/ranking).
-- `tests/`: testes unitários com `pytest`.
-- `docs/`: documentação do projeto, incluindo proposta inicial.
+- Arthur Gabriel Rezende Rocha
+- Alissa Aguiar Fernandes
+- Gabriel Henrique Lourenço Pires
+- Brian Marcondes Braga
 
 ## Descrição do jogo
 
-Descreva brevemente a ideia principal do jogo.
+O jogador assume o papel de uma pessoa candidata à Presidência do Brasil. Para conquistar apoio popular, precisa concluir 25 missões distribuídas por cinco territórios fictícios de campanha: **Norte, Nordeste, Centro-Oeste, Suldeste e Sul**.
 
-Exemplo:
+As missões podem ser:
+- **Quiz de múltipla escolha:** situações sobre deepfakes, privacidade, transparência, vieses e uso ético de IA.
+- **Minigames simples:** desafios rápidos de verificação e moderação.
 
-> O jogo consiste em controlar um personagem que deve coletar moedas e evitar obstáculos. O jogador ganha pontos ao coletar itens e perde vidas ao colidir com obstáculos. A partida termina quando o tempo acaba ou quando o jogador perde todas as vidas.
+A IA é representada por situações simuladas dentro do jogo. Não há conexão com internet, APIs externas ou modelos reais de IA.
 
-## Objetivo do jogador
+## Objetivo
 
-Explique o que o jogador precisa fazer para vencer ou avançar no jogo.
+Alcançar **pelo menos 55% da pontuação máxima nacional** (275 de 500 pontos) antes de concluir as 25 missões, tomando decisões responsáveis sobre o uso de IA.
 
-Exemplo:
+## Regras
 
-> O objetivo é coletar a maior quantidade possível de itens antes que o tempo acabe, evitando colisões com os obstáculos.
-
-## Regras do jogo
-
-Liste as principais regras do jogo.
-
-Exemplo:
-
-- O jogador se movimenta usando as setas do teclado.
-- Cada item coletado aumenta a pontuação.
-- Colidir com um obstáculo reduz a quantidade de vidas.
-- A partida termina quando o jogador perde todas as vidas ou quando o tempo acaba.
+- **Territórios canônicos:** Norte, Nordeste, Centro-Oeste, Suldeste e Sul.
+- **Total de missões:** 25 missões, sendo **5 por território**.
+- **Sem repetição:** missões concluídas não podem ser refeitas na mesma partida.
+- **Território inicial:** o jogador escolhe um território para começar.
+- **Desbloqueio:** os demais territórios são liberados ao atingir **40% do apoio máximo possível do território inicial**.
+- **Pontuação:**
+  - Acerto/sucesso: **+20 pontos**
+  - Erro/falha: **-10 pontos**
+- **Vitória:** atingir **55% da pontuação máxima nacional** = **275 pontos** (máximo 500).
+- **Derrota:** concluir as 25 missões sem atingir 275 pontos.
 
 ## Controles
 
-Informe as teclas ou comandos utilizados no jogo.
+- **Mouse:** selecionar território, missão, alternativa, botões e interagir com minigames.
+- **Enter:** confirmar resposta, avançar feedback, iniciar minigame quando aplicável.
+- **Esc:** abrir menu em qualquer parte do jogo.
+- **Minigame Moderação de Live:** também aceita `A`/seta esquerda para aprovar e `B`/seta direita para bloquear.
 
-Exemplo:
+## Menu e fluxo
 
-- Seta para cima: mover para cima
-- Seta para baixo: mover para baixo
-- Seta para esquerda: mover para esquerda
-- Seta para direita: mover para direita
-- Espaço: realizar ação
-- ESC: sair do jogo
+- Menu inicial: **Iniciar campanha**, **Como jogar**, **Sair**.
+- Durante uma partida: **Continuar**, **Reiniciar partida**, **Como jogar**, **Sair**.
+- No canto inferior direito, o jogo exibe o atalho `ESC: menu`.
+- Ao iniciar uma campanha, o jogo orienta a escolher um território no mapa.
+- Antes de cada minigame, há uma tela de instruções com botão **Iniciar minigame**.
 
-## Como executar o projeto
+## Minigames implementados
 
-### 1. Clonar o repositório
+Subconjunto simples escolhido para a entrega:
+
+1. **Captcha Anti-Bot**  
+   Grade 3x3 com tempo limite. O jogador deve clicar nos cartões com sinais suspeitos de IA/bot.
+
+2. **Fato ou Fake**  
+   O jogador analisa cards de conteúdo e decide se são confiáveis ou suspeitos antes do tempo acabar.
+
+3. **Moderação de Live**  
+   Durante uma live simulada, o jogador aprova perguntas reais e bloqueia spam/desinformação. Muitos erros causam falha.
+
+## Como executar
+
+### 1. Instalar dependências
 
 ```bash
-git clone LINK_DO_REPOSITORIO
-cd NOME_DA_PASTA
 pip install -r requirements.txt
+```
+
+### 2. Executar o jogo
+
+```bash
 python main.py
+```
+
+No Windows, caso use o ambiente virtual do projeto:
+
+```powershell
+.\venv\Scripts\python.exe main.py
 ```
 
 ## Como executar os testes
@@ -77,15 +90,37 @@ python main.py
 python -m pytest
 ```
 
-## Checklist mínimo para entrega
+Ou, com o ambiente virtual do projeto:
 
-- Preencher este README com nome final, descrição real, regras e controles do jogo.
-- Atualizar `docs/proposta.MD` com a proposta do grupo.
-- Garantir que o jogo executa com `python main.py`.
-- Garantir que os testes passam com `pytest`.
+```powershell
+.\venv\Scripts\python.exe -m pytest
+```
 
-## Observações para os alunos
+## Estrutura do projeto
 
-- Mantenham o código organizado em módulos pequenos e com responsabilidade clara.
-- Comentem partes importantes da lógica, principalmente regras do jogo.
-- Registrem decisões técnicas no README do grupo ao longo do desenvolvimento.
+- `main.py`: ponto de entrada.
+- `src/config.py`: configurações, regras, cores e caminhos.
+- `src/dados.py`: catálogo de missões (quiz e minigames).
+- `src/funcoes.py`: regras de estado, pontuação, desbloqueio e fim de jogo.
+- `src/minigames.py`: implementação dos minigames simples.
+- `src/sprites.py`: carregamento de assets, fontes e helpers de UI.
+- `src/jogo.py`: loop principal, telas, eventos e renderização.
+- `assets/`: imagens, sons e fontes.
+- `data/`: recorde e ranking local.
+- `tests/`: testes automatizados.
+- `docs/`: documentação da proposta.
+
+## Créditos e licenças
+
+Registre abaixo a origem/licença de qualquer recurso externo usado. Antes da entrega, confirme que todos os assets possuem uso permitido.
+
+- **Fontes Pixeloid** (`assets/fontes/PixeloidSans*.otf`): verificar licença/origem original e registrar aqui.
+- **Sons** (`assets/sons/*.wav`, `*.mp3`): verificar autoria/licença (ex.: freesound/autor) e registrar aqui.
+- **Imagens/sprites** (`assets/imagens/*.png`, `*.bmp`): verificar autoria/licença e registrar aqui.
+- **Material de inspiração**: `ideia jogo.pdf` foi usado como referência de conteúdo/minigames durante desenvolvimento e **deve ser removido na entrega**, conforme orientação do grupo.
+
+## Observações
+
+- O jogo foi feito para rodar localmente, sem serviços externos.
+- As situações de IA são educativas e simuladas.
+- O código separa dados, regras, UI e minigames para facilitar manutenção e testes.
